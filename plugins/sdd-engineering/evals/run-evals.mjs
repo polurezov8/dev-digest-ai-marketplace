@@ -191,7 +191,10 @@ function runOnce(testCase, opts) {
 
   const args = ['-p', '--output-format', 'json', '--no-session-persistence',
     '--permission-mode', 'acceptEdits', '--max-budget-usd', String(opts.maxBudget),
-    '--allowedTools', ALLOWED_TOOLS.join(',')];
+    '--allowedTools', ALLOWED_TOOLS.join(','),
+    // Isolate the run from the operator's user-level settings, plugins and MCP servers so the
+    // measured cost and behaviour come from the four marketplace plugins and the fixture only.
+    '--setting-sources', 'project,local', '--strict-mcp-config'];
   for (const name of PLUGIN_NAMES) args.push('--plugin-dir', join(PLUGINS_DIR, name));
   if (opts.model) args.push('--model', opts.model);
 
