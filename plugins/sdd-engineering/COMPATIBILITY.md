@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Plugin | sdd-engineering 1.0.0 |
+| Plugin | sdd-engineering 1.1.0 |
 | Client | Claude Code `>=2.1.110` |
 | Tested on | Claude Code 2.1.353 |
 | Dependencies | `engineering-paved-path ^1.0.0`, `research-tools ^1.0.0`, `architecture-review ^1.0.0` |

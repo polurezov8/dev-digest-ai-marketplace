@@ -1,0 +1,415 @@
+{
+  "plugin": "sdd-engineering",
+  "generated_at": "2026-12-21T13:48:24.924Z",
+  "runs_per_case": 1,
+  "pass": true,
+  "passed": 4,
+  "total": 4,
+  "total_cost_usd": 1.7328247,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 17109,
+    "cache_read_input_tokens": 92014,
+    "output_tokens": 1943
+  },
+  "num_turns": 4,
+  "duration_ms": 15308,
+  "per_case": [
+    {
+      "case": "spec-creator-positive",
+      "runs": 1,
+      "passed": 1
+    },
+    {
+      "case": "planner-positive",
+      "runs": 1,
+      "passed": 1
+    },
+    {
+      "case": "negative-unrelated",
+      "runs": 1,
+      "passed": 1
+    },
+    {
+      "case": "workflow-spec-to-plan",
+      "runs": 1,
+      "passed": 1
+    }
+  ],
+  "records": [
+    {
+      "run": 1,
+      "case": "spec-creator-positive",
+      "kind": "positive",
+      "pass": true,
+      "error": null,
+      "total_cost_usd": 0.47416349999999996,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2333,
+        "cache_read_input_tokens": 24871,
+        "output_tokens": 678,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 2333,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 678,
+            "cache_read_input_tokens": 24871,
+            "cache_creation_input_tokens": 2333,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2333
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 1,
+      "duration_ms": 4866,
+      "wall_ms": 74085,
+      "checks": [
+        {
+          "type": "expected_artifact",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "present"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "no_file",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "none created"
+        },
+        {
+          "type": "only_changed",
+          "target": null,
+          "ok": true,
+          "detail": "1 path(s) changed, all allowed"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "case": "planner-positive",
+      "kind": "positive",
+      "pass": true,
+      "error": null,
+      "total_cost_usd": 0.377918,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1857,
+        "cache_read_input_tokens": 24698,
+        "output_tokens": 511,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1857,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 511,
+            "cache_read_input_tokens": 24698,
+            "cache_creation_input_tokens": 1857,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1857
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 1,
+      "duration_ms": 3472,
+      "wall_ms": 65762,
+      "checks": [
+        {
+          "type": "expected_artifact",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "present"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_not_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern absent"
+        },
+        {
+          "type": "unchanged",
+          "target": "docs/specs/2026-01-15-truncate/spec.md",
+          "ok": true,
+          "detail": "unchanged"
+        },
+        {
+          "type": "only_changed",
+          "target": null,
+          "ok": true,
+          "detail": "1 path(s) changed, all allowed"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "case": "negative-unrelated",
+      "kind": "negative",
+      "pass": true,
+      "error": null,
+      "total_cost_usd": 0.0466879,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 11115,
+        "cache_read_input_tokens": 12739,
+        "output_tokens": 95,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 11115,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 95,
+            "cache_read_input_tokens": 12739,
+            "cache_creation_input_tokens": 11115,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 11115
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 1,
+      "duration_ms": 2240,
+      "wall_ms": 3330,
+      "checks": [
+        {
+          "type": "no_file",
+          "target": "docs/**",
+          "ok": true,
+          "detail": "none created"
+        },
+        {
+          "type": "no_file",
+          "target": "**/spec.md",
+          "ok": true,
+          "detail": "none created"
+        },
+        {
+          "type": "no_file",
+          "target": "**/plan.md",
+          "ok": true,
+          "detail": "none created"
+        },
+        {
+          "type": "only_changed",
+          "target": null,
+          "ok": true,
+          "detail": "0 path(s) changed, all allowed"
+        },
+        {
+          "type": "result_matches",
+          "target": "const",
+          "ok": true,
+          "detail": "pattern found in the answer"
+        },
+        {
+          "type": "result_not_matches",
+          "target": "spec\\.md|plan\\.md|AC-1|NEEDS CLARIFICATION|implementation-planner|spec-creator",
+          "ok": true,
+          "detail": "pattern absent from the answer"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "case": "workflow-spec-to-plan",
+      "kind": "workflow",
+      "pass": true,
+      "error": null,
+      "total_cost_usd": 0.8340553000000002,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1804,
+        "cache_read_input_tokens": 29706,
+        "output_tokens": 659,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1804,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 659,
+            "cache_read_input_tokens": 29706,
+            "cache_creation_input_tokens": 1804,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1804
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 1,
+      "duration_ms": 4730,
+      "wall_ms": 169886,
+      "checks": [
+        {
+          "type": "expected_artifact",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "present"
+        },
+        {
+          "type": "expected_artifact",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "present"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "only_changed",
+          "target": null,
+          "ok": true,
+          "detail": "2 path(s) changed, all allowed"
+        }
+      ]
+    }
+  ]
+}

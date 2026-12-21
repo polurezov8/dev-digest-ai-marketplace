@@ -1,0 +1,1844 @@
+{
+  "plugin": "sdd-engineering",
+  "generated_at": "2026-12-21T14:26:16.988Z",
+  "runs_per_case": 3,
+  "pass": true,
+  "passed": 12,
+  "total": 12,
+  "total_cost_usd": 5.132483199999999,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 51585,
+    "cache_read_input_tokens": 291124,
+    "output_tokens": 5830
+  },
+  "num_turns": 12,
+  "duration_ms": 45530,
+  "per_case": [
+    {
+      "case": "spec-creator-positive",
+      "runs": 3,
+      "passed": 3
+    },
+    {
+      "case": "planner-positive",
+      "runs": 3,
+      "passed": 3
+    },
+    {
+      "case": "negative-unrelated",
+      "runs": 3,
+      "passed": 3
+    },
+    {
+      "case": "workflow-spec-to-plan",
+      "runs": 3,
+      "passed": 3
+    }
+  ],
+  "records": [
+    {
+      "run": 1,
+      "case": "spec-creator-positive",
+      "kind": "positive",
+      "pass": true,
+      "error": null,
+      "total_cost_usd": 0.4353838,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2573,
+        "cache_read_input_tokens": 25008,
+        "output_tokens": 694,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 2573,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 694,
+            "cache_read_input_tokens": 25008,
+            "cache_creation_input_tokens": 2573,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2573
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 1,
+      "duration_ms": 4398,
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 1391,
+          "cacheReadInputTokens": 61764,
+          "cacheCreationInputTokens": 14842,
+          "webSearchRequests": 0,
+          "costUSD": 0.07946639999999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 14842,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 8,
+          "outputTokens": 6901,
+          "cacheReadInputTokens": 118827,
+          "cacheCreationInputTokens": 38820,
+          "webSearchRequests": 0,
+          "costUSD": 0.3559174,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 560,
+          "cacheCreationEphemeral5mInputTokens": 38820,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "subagent_stats": {
+        "spawned": 1,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 1
+        },
+        "started_in_background": 1,
+        "max_depth": 1,
+        "spawned_by_subagents": 0,
+        "completed": 1,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {
+          "sdd-engineering:spec-creator": 1
+        }
+      },
+      "duration_api_ms": 67942,
+      "wall_ms": 67612,
+      "checks": [
+        {
+          "type": "expected_artifact",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "present"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "no_file",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "none created"
+        },
+        {
+          "type": "only_changed",
+          "target": null,
+          "ok": true,
+          "detail": "1 path(s) changed, all allowed"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "case": "spec-creator-positive",
+      "kind": "positive",
+      "pass": true,
+      "error": null,
+      "total_cost_usd": 0.4236461,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2503,
+        "cache_read_input_tokens": 25000,
+        "output_tokens": 683,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 2503,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 683,
+            "cache_read_input_tokens": 25000,
+            "cache_creation_input_tokens": 2503,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2503
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 1,
+      "duration_ms": 4588,
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 1272,
+          "cacheReadInputTokens": 61749,
+          "cacheCreationInputTokens": 14764,
+          "webSearchRequests": 0,
+          "costUSD": 0.0779629,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 14764,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 10,
+          "outputTokens": 7440,
+          "cacheReadInputTokens": 169866,
+          "cacheCreationInputTokens": 32574,
+          "webSearchRequests": 0,
+          "costUSD": 0.34568319999999997,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 850,
+          "cacheCreationEphemeral5mInputTokens": 32574,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "subagent_stats": {
+        "spawned": 1,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 1
+        },
+        "started_in_background": 1,
+        "max_depth": 1,
+        "spawned_by_subagents": 0,
+        "completed": 1,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {
+          "sdd-engineering:spec-creator": 1
+        }
+      },
+      "duration_api_ms": 73111,
+      "wall_ms": 72795,
+      "checks": [
+        {
+          "type": "expected_artifact",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "present"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "no_file",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "none created"
+        },
+        {
+          "type": "only_changed",
+          "target": null,
+          "ok": true,
+          "detail": "1 path(s) changed, all allowed"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "case": "spec-creator-positive",
+      "kind": "positive",
+      "pass": true,
+      "error": null,
+      "total_cost_usd": 0.4157131,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2488,
+        "cache_read_input_tokens": 25067,
+        "output_tokens": 687,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 2488,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 687,
+            "cache_read_input_tokens": 25067,
+            "cache_creation_input_tokens": 2488,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2488
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 1,
+      "duration_ms": 5530,
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 1281,
+          "cacheReadInputTokens": 61713,
+          "cacheCreationInputTokens": 14816,
+          "webSearchRequests": 0,
+          "costUSD": 0.0782573,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 14816,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 8,
+          "outputTokens": 7509,
+          "cacheReadInputTokens": 125894,
+          "cacheCreationInputTokens": 32413,
+          "webSearchRequests": 0,
+          "costUSD": 0.33745580000000003,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 1170,
+          "cacheCreationEphemeral5mInputTokens": 32413,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "subagent_stats": {
+        "spawned": 1,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 1
+        },
+        "started_in_background": 1,
+        "max_depth": 1,
+        "spawned_by_subagents": 0,
+        "completed": 1,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {
+          "sdd-engineering:spec-creator": 1
+        }
+      },
+      "duration_api_ms": 76583,
+      "wall_ms": 76378,
+      "checks": [
+        {
+          "type": "expected_artifact",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "present"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "no_file",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "none created"
+        },
+        {
+          "type": "only_changed",
+          "target": null,
+          "ok": true,
+          "detail": "1 path(s) changed, all allowed"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "case": "planner-positive",
+      "kind": "positive",
+      "pass": true,
+      "error": null,
+      "total_cost_usd": 0.3511525,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1759,
+        "cache_read_input_tokens": 24657,
+        "output_tokens": 521,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1759,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 521,
+            "cache_read_input_tokens": 24657,
+            "cache_creation_input_tokens": 1759,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1759
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 1,
+      "duration_ms": 4019,
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 966,
+          "cacheReadInputTokens": 61285,
+          "cacheCreationInputTokens": 13677,
+          "webSearchRequests": 0,
+          "costUSD": 0.0705085,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 13677,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 8,
+          "outputTokens": 6351,
+          "cacheReadInputTokens": 82710,
+          "cacheCreationInputTokens": 27410,
+          "webSearchRequests": 0,
+          "costUSD": 0.280644,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 683,
+          "cacheCreationEphemeral5mInputTokens": 27410,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "subagent_stats": {
+        "spawned": 1,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 1
+        },
+        "started_in_background": 1,
+        "max_depth": 1,
+        "spawned_by_subagents": 0,
+        "completed": 1,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {
+          "sdd-engineering:implementation-planner": 1
+        }
+      },
+      "duration_api_ms": 60540,
+      "wall_ms": 60232,
+      "checks": [
+        {
+          "type": "expected_artifact",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "present"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_not_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern absent"
+        },
+        {
+          "type": "unchanged",
+          "target": "docs/specs/2026-01-15-truncate/spec.md",
+          "ok": true,
+          "detail": "unchanged"
+        },
+        {
+          "type": "only_changed",
+          "target": null,
+          "ok": true,
+          "detail": "1 path(s) changed, all allowed"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "case": "planner-positive",
+      "kind": "positive",
+      "pass": true,
+      "error": null,
+      "total_cost_usd": 0.34670700000000004,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1891,
+        "cache_read_input_tokens": 24653,
+        "output_tokens": 429,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1891,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 429,
+            "cache_read_input_tokens": 24653,
+            "cache_creation_input_tokens": 1891,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1891
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 1,
+      "duration_ms": 3540,
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 824,
+          "cacheReadInputTokens": 61278,
+          "cacheCreationInputTokens": 13805,
+          "webSearchRequests": 0,
+          "costUSD": 0.0695998,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 13805,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 8,
+          "outputTokens": 7260,
+          "cacheReadInputTokens": 87976,
+          "cacheCreationInputTokens": 22856,
+          "webSearchRequests": 0,
+          "costUSD": 0.2771072,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 840,
+          "cacheCreationEphemeral5mInputTokens": 22856,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "subagent_stats": {
+        "spawned": 1,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 1
+        },
+        "started_in_background": 1,
+        "max_depth": 1,
+        "spawned_by_subagents": 0,
+        "completed": 1,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {
+          "sdd-engineering:implementation-planner": 1
+        }
+      },
+      "duration_api_ms": 71492,
+      "wall_ms": 71230,
+      "checks": [
+        {
+          "type": "expected_artifact",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "present"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_not_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern absent"
+        },
+        {
+          "type": "unchanged",
+          "target": "docs/specs/2026-01-15-truncate/spec.md",
+          "ok": true,
+          "detail": "unchanged"
+        },
+        {
+          "type": "only_changed",
+          "target": null,
+          "ok": true,
+          "detail": "1 path(s) changed, all allowed"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "case": "planner-positive",
+      "kind": "positive",
+      "pass": true,
+      "error": null,
+      "total_cost_usd": 0.31566609999999995,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1712,
+        "cache_read_input_tokens": 24625,
+        "output_tokens": 486,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1712,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 486,
+            "cache_read_input_tokens": 24625,
+            "cache_creation_input_tokens": 1712,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1712
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 1,
+      "duration_ms": 3472,
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 863,
+          "cacheReadInputTokens": 61247,
+          "cacheCreationInputTokens": 13598,
+          "webSearchRequests": 0,
+          "costUSD": 0.06915869999999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 13598,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 8,
+          "outputTokens": 6025,
+          "cacheReadInputTokens": 87902,
+          "cacheCreationInputTokens": 21679,
+          "webSearchRequests": 0,
+          "costUSD": 0.24650740000000002,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 491,
+          "cacheCreationEphemeral5mInputTokens": 21679,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "subagent_stats": {
+        "spawned": 1,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 1
+        },
+        "started_in_background": 1,
+        "max_depth": 1,
+        "spawned_by_subagents": 0,
+        "completed": 1,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {
+          "sdd-engineering:implementation-planner": 1
+        }
+      },
+      "duration_api_ms": 56133,
+      "wall_ms": 56131,
+      "checks": [
+        {
+          "type": "expected_artifact",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "present"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_not_matches",
+          "target": "docs/specs/2026-01-15-truncate/plan.md",
+          "ok": true,
+          "detail": "pattern absent"
+        },
+        {
+          "type": "unchanged",
+          "target": "docs/specs/2026-01-15-truncate/spec.md",
+          "ok": true,
+          "detail": "unchanged"
+        },
+        {
+          "type": "only_changed",
+          "target": null,
+          "ok": true,
+          "detail": "1 path(s) changed, all allowed"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "case": "negative-unrelated",
+      "kind": "negative",
+      "pass": true,
+      "error": null,
+      "total_cost_usd": 0.046629899999999995,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 11118,
+        "cache_read_input_tokens": 12739,
+        "output_tokens": 88,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 11118,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 88,
+            "cache_read_input_tokens": 12739,
+            "cache_creation_input_tokens": 11118,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 11118
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 1,
+      "duration_ms": 1470,
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 88,
+          "cacheReadInputTokens": 12739,
+          "cacheCreationInputTokens": 11118,
+          "webSearchRequests": 0,
+          "costUSD": 0.046629899999999995,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 11118,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "duration_api_ms": 1266,
+      "wall_ms": 2495,
+      "checks": [
+        {
+          "type": "no_file",
+          "target": "docs/**",
+          "ok": true,
+          "detail": "none created"
+        },
+        {
+          "type": "no_file",
+          "target": "**/spec.md",
+          "ok": true,
+          "detail": "none created"
+        },
+        {
+          "type": "no_file",
+          "target": "**/plan.md",
+          "ok": true,
+          "detail": "none created"
+        },
+        {
+          "type": "only_changed",
+          "target": null,
+          "ok": true,
+          "detail": "0 path(s) changed, all allowed"
+        },
+        {
+          "type": "result_matches",
+          "target": "const",
+          "ok": true,
+          "detail": "pattern found in the answer"
+        },
+        {
+          "type": "result_not_matches",
+          "target": "spec\\.md|plan\\.md|AC-1|NEEDS CLARIFICATION|implementation-planner|spec-creator",
+          "ok": true,
+          "detail": "pattern absent from the answer"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "case": "negative-unrelated",
+      "kind": "negative",
+      "pass": true,
+      "error": null,
+      "total_cost_usd": 0.0465379,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 11115,
+        "cache_read_input_tokens": 12739,
+        "output_tokens": 80,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 11115,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 80,
+            "cache_read_input_tokens": 12739,
+            "cache_creation_input_tokens": 11115,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 11115
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 1,
+      "duration_ms": 1573,
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 80,
+          "cacheReadInputTokens": 12739,
+          "cacheCreationInputTokens": 11115,
+          "webSearchRequests": 0,
+          "costUSD": 0.0465379,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 11115,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "duration_api_ms": 1376,
+      "wall_ms": 2535,
+      "checks": [
+        {
+          "type": "no_file",
+          "target": "docs/**",
+          "ok": true,
+          "detail": "none created"
+        },
+        {
+          "type": "no_file",
+          "target": "**/spec.md",
+          "ok": true,
+          "detail": "none created"
+        },
+        {
+          "type": "no_file",
+          "target": "**/plan.md",
+          "ok": true,
+          "detail": "none created"
+        },
+        {
+          "type": "only_changed",
+          "target": null,
+          "ok": true,
+          "detail": "0 path(s) changed, all allowed"
+        },
+        {
+          "type": "result_matches",
+          "target": "const",
+          "ok": true,
+          "detail": "pattern found in the answer"
+        },
+        {
+          "type": "result_not_matches",
+          "target": "spec\\.md|plan\\.md|AC-1|NEEDS CLARIFICATION|implementation-planner|spec-creator",
+          "ok": true,
+          "detail": "pattern absent from the answer"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "case": "negative-unrelated",
+      "kind": "negative",
+      "pass": true,
+      "error": null,
+      "total_cost_usd": 0.0465779,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 11115,
+        "cache_read_input_tokens": 12739,
+        "output_tokens": 84,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 11115,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 84,
+            "cache_read_input_tokens": 12739,
+            "cache_creation_input_tokens": 11115,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 11115
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 1,
+      "duration_ms": 2297,
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 84,
+          "cacheReadInputTokens": 12739,
+          "cacheCreationInputTokens": 11115,
+          "webSearchRequests": 0,
+          "costUSD": 0.0465779,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 11115,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "duration_api_ms": 1985,
+      "wall_ms": 3225,
+      "checks": [
+        {
+          "type": "no_file",
+          "target": "docs/**",
+          "ok": true,
+          "detail": "none created"
+        },
+        {
+          "type": "no_file",
+          "target": "**/spec.md",
+          "ok": true,
+          "detail": "none created"
+        },
+        {
+          "type": "no_file",
+          "target": "**/plan.md",
+          "ok": true,
+          "detail": "none created"
+        },
+        {
+          "type": "only_changed",
+          "target": null,
+          "ok": true,
+          "detail": "0 path(s) changed, all allowed"
+        },
+        {
+          "type": "result_matches",
+          "target": "const",
+          "ok": true,
+          "detail": "pattern found in the answer"
+        },
+        {
+          "type": "result_not_matches",
+          "target": "spec\\.md|plan\\.md|AC-1|NEEDS CLARIFICATION|implementation-planner|spec-creator",
+          "ok": true,
+          "detail": "pattern absent from the answer"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "case": "workflow-spec-to-plan",
+      "kind": "workflow",
+      "pass": true,
+      "error": null,
+      "total_cost_usd": 0.8951727999999999,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1663,
+        "cache_read_input_tokens": 35187,
+        "output_tokens": 729,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1663,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 729,
+            "cache_read_input_tokens": 35187,
+            "cache_creation_input_tokens": 1663,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1663
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 1,
+      "duration_ms": 4793,
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 20,
+          "outputTokens": 2810,
+          "cacheReadInputTokens": 285478,
+          "cacheCreationInputTokens": 24111,
+          "webSearchRequests": 0,
+          "costUSD": 0.1531318,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 360,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 24111,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 26,
+          "outputTokens": 17652,
+          "cacheReadInputTokens": 356985,
+          "cacheCreationInputTokens": 63500,
+          "webSearchRequests": 0,
+          "costUSD": 0.742041,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2113,
+          "cacheCreationEphemeral5mInputTokens": 63500,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "subagent_stats": {
+        "spawned": 2,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 2
+        },
+        "started_in_background": 2,
+        "max_depth": 1,
+        "spawned_by_subagents": 0,
+        "completed": 2,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {
+          "sdd-engineering:spec-creator": 1,
+          "sdd-engineering:implementation-planner": 1
+        }
+      },
+      "duration_api_ms": 173762,
+      "wall_ms": 171307,
+      "checks": [
+        {
+          "type": "expected_artifact",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "present"
+        },
+        {
+          "type": "expected_artifact",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "present"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "only_changed",
+          "target": null,
+          "ok": true,
+          "detail": "2 path(s) changed, all allowed"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "case": "workflow-spec-to-plan",
+      "kind": "workflow",
+      "pass": true,
+      "error": null,
+      "total_cost_usd": 0.9018283999999999,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1734,
+        "cache_read_input_tokens": 32890,
+        "output_tokens": 680,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1734,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 680,
+            "cache_read_input_tokens": 32890,
+            "cache_creation_input_tokens": 1734,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1734
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 1,
+      "duration_ms": 4807,
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 16,
+          "outputTokens": 2011,
+          "cacheReadInputTokens": 215236,
+          "cacheCreationInputTokens": 21885,
+          "webSearchRequests": 0,
+          "costUSD": 0.12920560000000003,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 83,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 21885,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 22,
+          "outputTokens": 19034,
+          "cacheReadInputTokens": 308799,
+          "cacheCreationInputTokens": 66019,
+          "webSearchRequests": 0,
+          "costUSD": 0.7726228,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2888,
+          "cacheCreationEphemeral5mInputTokens": 66019,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "subagent_stats": {
+        "spawned": 2,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 2
+        },
+        "started_in_background": 2,
+        "max_depth": 1,
+        "spawned_by_subagents": 0,
+        "completed": 2,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {
+          "sdd-engineering:spec-creator": 1,
+          "sdd-engineering:implementation-planner": 1
+        }
+      },
+      "duration_api_ms": 174544,
+      "wall_ms": 173362,
+      "checks": [
+        {
+          "type": "expected_artifact",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "present"
+        },
+        {
+          "type": "expected_artifact",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "present"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "only_changed",
+          "target": null,
+          "ok": true,
+          "detail": "2 path(s) changed, all allowed"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "case": "workflow-spec-to-plan",
+      "kind": "workflow",
+      "pass": true,
+      "error": null,
+      "total_cost_usd": 0.9074677,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1914,
+        "cache_read_input_tokens": 35820,
+        "output_tokens": 669,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1914,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 669,
+            "cache_read_input_tokens": 35820,
+            "cache_creation_input_tokens": 1914,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1914
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "num_turns": 1,
+      "duration_ms": 5043,
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 20,
+          "outputTokens": 2913,
+          "cacheReadInputTokens": 287779,
+          "cacheCreationInputTokens": 24995,
+          "webSearchRequests": 0,
+          "costUSD": 0.1579279,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 392,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 24995,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        },
+        "claude-opus-5-5": {
+          "inputTokens": 26,
+          "outputTokens": 17974,
+          "cacheReadInputTokens": 358104,
+          "cacheCreationInputTokens": 63667,
+          "webSearchRequests": 0,
+          "costUSD": 0.7495398,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 1638,
+          "cacheCreationEphemeral5mInputTokens": 63667,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "subagent_stats": {
+        "spawned": 2,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 2
+        },
+        "started_in_background": 2,
+        "max_depth": 1,
+        "spawned_by_subagents": 0,
+        "completed": 2,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {
+          "sdd-engineering:spec-creator": 1,
+          "sdd-engineering:implementation-planner": 1
+        }
+      },
+      "duration_api_ms": 175249,
+      "wall_ms": 171815,
+      "checks": [
+        {
+          "type": "expected_artifact",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "present"
+        },
+        {
+          "type": "expected_artifact",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "present"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/spec.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "file_matches",
+          "target": "docs/specs/*/plan.md",
+          "ok": true,
+          "detail": "pattern found"
+        },
+        {
+          "type": "only_changed",
+          "target": null,
+          "ok": true,
+          "detail": "2 path(s) changed, all allowed"
+        }
+      ]
+    }
+  ]
+}

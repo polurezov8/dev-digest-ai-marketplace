@@ -70,9 +70,14 @@ for (const { label, report } of sets) {
     console.log(`| ${id} | ${recs.length} | ${recs.filter((r) => r.pass).length} | ${usd(median(cost))} | ${usd(p95(cost))} | ${sec(median(wall))} | ${sec(p95(wall))} | ${num(median(tk.map((t) => t.input + t.cacheRead + t.cacheWrite)))} | ${num(median(tk.map((t) => t.output)))} | ${subs.length ? num(median(subs)) : 'n/a'} |`);
   }
   const scen = report.records.filter((r) => SCENARIO.includes(r.case));
-  const ok = scen.filter((r) => r.pass);
-  const total = scen.reduce((s, r) => s + (r.total_cost_usd || 0), 0);
+  const runIds = [...new Set(scen.map((r) => r.run))];
+  const perRun = runIds.map((n) => {
+    const mine = scen.filter((r) => r.run === n);
+    return { cost: mine.reduce((s, r) => s + (r.total_cost_usd || 0), 0), ok: mine.length === SCENARIO.length && mine.every((r) => r.pass) };
+  });
+  const total = perRun.reduce((s, r) => s + r.cost, 0);
+  const okRuns = perRun.filter((r) => r.ok).length;
   console.log('');
-  console.log(`SDD scenario (${SCENARIO.join(', ')}): ${ok.length} of ${scen.length} runs passed; total cost ${usd(total)}; **cost per successful run ${usd(ok.length ? total / ok.length : null)}**; median cost of one scenario pass (sum of the three cases, per run index) ${usd(median([...new Set(scen.map((r) => r.run))].map((n) => scen.filter((r) => r.run === n).reduce((s, r) => s + (r.total_cost_usd || 0), 0))))}.`);
+  console.log(`SDD scenario (${SCENARIO.join(' + ')}, one pass per run index): ${okRuns} of ${perRun.length} passes succeeded; total cost ${usd(total)}; **cost per successful scenario ${usd(okRuns ? total / okRuns : null)}**; median cost of one scenario pass ${usd(median(perRun.map((r) => r.cost)))}.`);
   console.log('');
 }
