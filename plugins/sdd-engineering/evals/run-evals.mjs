@@ -7,6 +7,9 @@
 //   node run-evals.mjs --out report.json          report path (default evals/reports/<timestamp>.json)
 //   node run-evals.mjs --max-budget 2             dollar cap per run (default 2)
 //   node run-evals.mjs --keep                     keep the temporary project copies
+//   node run-evals.mjs --installed <project-dir>  smoke mode: run in a real project that has the plugins
+//                                                 INSTALLED (no --plugin-dir); files a run creates are removed
+//                                                 afterwards and the installed plugin versions are recorded
 //
 // Each run copies evals/fixture to a temporary directory, writes the case's
 // setup_files into it, and calls `claude -p --output-format json` there with the
@@ -16,7 +19,7 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
-  cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync,
+  cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, rmdirSync, statSync, writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -180,10 +183,38 @@ function evaluate(assertion, ctx) {
 
 // ---------- one run ----------
 
+function installedVersions(dir, opts) {
+  // Versions of the marketplace plugins that Claude Code has installed for this project.
+  const proc = spawnSync(opts.claude, ['plugin', 'list', '--json'], { cwd: dir, encoding: 'utf8' });
+  try {
+    return JSON.parse(proc.stdout)
+      .filter((p) => p.projectPath === dir && PLUGIN_NAMES.some((n) => String(p.id).startsWith(`${n}@`)))
+      .map((p) => `${p.id}:${p.version}`)
+      .sort();
+  } catch { return []; }
+}
+
+function cleanInstalled(dir, before) {
+  // Remove what the run created; restore tracked files it modified. Never `git clean`:
+  // the project may hold untracked files of its own (for example .claude/).
+  const after = snapshot(dir);
+  for (const rel of after.keys()) {
+    if (!before.has(rel)) {
+      rmSync(join(dir, rel), { force: true });
+      let up = dirname(join(dir, rel));
+      while (up !== dir) { try { rmdirSync(up); } catch { break; } up = dirname(up); }
+    } else if (before.get(rel) !== after.get(rel)) {
+      spawnSync('git', ['checkout', '--', rel], { cwd: dir });
+    }
+  }
+}
+
 function runOnce(testCase, opts) {
-  const dir = mkdtempSync(join(tmpdir(), `sdd-eval-${testCase.id}-`));
-  cpSync(join(HERE, 'fixture'), dir, { recursive: true });
+  const installed = opts.installed || null;
+  const dir = installed || mkdtempSync(join(tmpdir(), `sdd-eval-${testCase.id}-`));
+  if (!installed) cpSync(join(HERE, 'fixture'), dir, { recursive: true });
   for (const [rel, body] of Object.entries(testCase.setup_files || {})) {
+    if (installed && existsSync(join(dir, rel))) throw new Error(`installed mode: ${rel} already exists in ${dir}`);
     mkdirSync(dirname(join(dir, rel)), { recursive: true });
     writeFileSync(join(dir, rel), body);
   }
@@ -195,7 +226,7 @@ function runOnce(testCase, opts) {
     // Isolate the run from the operator's user-level settings, plugins and MCP servers so the
     // measured cost and behaviour come from the four marketplace plugins and the fixture only.
     '--setting-sources', 'project,local', '--strict-mcp-config'];
-  for (const name of PLUGIN_NAMES) args.push('--plugin-dir', join(PLUGINS_DIR, name));
+  if (!installed) for (const name of PLUGIN_NAMES) args.push('--plugin-dir', join(PLUGINS_DIR, name));
   if (opts.model) args.push('--model', opts.model);
 
   const started = Date.now();
@@ -237,7 +268,8 @@ function runOnce(testCase, opts) {
     wall_ms: wall,
     checks,
   };
-  if (opts.keep) record.project_dir = dir;
+  if (installed) { record.installed_plugins = installedVersions(dir, opts); cleanInstalled(dir, before); }
+  else if (opts.keep) record.project_dir = dir;
   else rmSync(dir, { recursive: true, force: true });
   return record;
 }
@@ -255,6 +287,7 @@ function parseArgs(argv) {
     else if (a === '--out') o.out = resolve(next());
     else if (a === '--max-budget') o.maxBudget = Number(next());
     else if (a === '--keep') o.keep = true;
+    else if (a === '--installed') o.installed = resolve(next());
     else if (a === '--claude') o.claude = next();
     else if (a === '--model') o.model = next();
     else if (a === '--help' || a === '-h') { o.help = true; }
@@ -275,7 +308,7 @@ function main() {
   let opts;
   try { opts = parseArgs(process.argv.slice(2)); } catch (e) { console.error(`run-evals: ${e.message}`); process.exit(2); }
   if (opts.help) {
-    console.log('Usage: node run-evals.mjs [--dry-run] [--runs N] [--cases id,id] [--out file] [--max-budget usd] [--keep] [--model name]');
+    console.log('Usage: node run-evals.mjs [--dry-run] [--runs N] [--cases id,id] [--out file] [--max-budget usd] [--keep] [--model name] [--installed project-dir]');
     return;
   }
 
