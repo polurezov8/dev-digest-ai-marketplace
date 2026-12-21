@@ -89,3 +89,24 @@ Rollback restores plugin content only. It does not clean up what a plugin did: h
 
 - **Deprecate.** Announce in the plugin `CHANGELOG.md` and README, name the replacement, keep the plugin in the catalog for at least one minor release, then remove it.
 - **Revoke.** For an unsafe release, follow [SECURITY.md](SECURITY.md). Removing the catalog entry or the tag stops new installs but does not touch installed copies, so every consumer must uninstall and the owner must clean up credentials and persistence.
+
+## Rehearsal log
+
+Rehearsed on 2026-12-21 in a separate project that had its own `CLAUDE.md` and tests and none of these plugins (project scope, Claude Code 2.1.353). The reports are in `docs/evidence/`.
+
+| Step | Command or check | Result |
+|---|---|---|
+| Install 1.0.0 | `claude plugin marketplace add https://github.com/polurezov8/dev-digest-ai-marketplace.git --scope project`, then `claude plugin install sdd-engineering@dev-digest-ai-marketplace --scope project` | four plugins enabled, three dependencies pulled, no dependency errors in `claude plugin list --json` |
+| Telemetry | a fresh `claude -p` with `--output-format stream-json --verbose`, the `init` event | lists `sdd-engineering` version `1.0.0` |
+| Workflow | spec, owner approval, plan, `/sdd-engineering:run-plan` | 24 tests passing, red tests committed first |
+| Update | `marketplace update`, then `plugin update`, then a new session | the first step leaves 1.0.0 in place; after the second the listing and the `init` event show `1.1.0` |
+| New behaviour | a spec with a requirement that has no measure | `## Requirement coverage` marks it `UNCOVERED`, `Status: draft` |
+| Smoke eval on 1.1.0 | `run-evals.mjs --installed <project>` (guard, complete, gap) | 3 of 3 passed ([`smoke-installed-1.1.0.json`](evidence/smoke-installed-1.1.0.json)) |
+| Rollback | uninstall, `prune`, remove the marketplace, add `...git#stable`, install `sdd-engineering@dev-digest-ai-marketplace-stable` | listing and `init` event show `1.0.0` |
+| Smoke eval on the stable channel | `run-evals.mjs --installed <project>` (spec, plan, guard) | 3 of 3 passed ([`smoke-installed-stable-1.0.0.json`](evidence/smoke-installed-stable-1.0.0.json)) |
+| Back to latest | remove the stable marketplace, add the main one, install | `1.1.0` again |
+
+Notes from the rehearsal:
+- The `owner/repo` shorthand makes Claude Code look up dependency tags over SSH; without a GitHub SSH key it falls back to the marketplace copy and warns. The HTTPS URL avoids that.
+- The dependency plugins show a version such as `1.0.0-78743ccaa3d2`: the declared version plus the commit it was resolved from, which is the exact-artifact evidence the version number alone does not give.
+- In smoke mode the eval runner writes its setup files into the project and removes everything it created afterwards; assertions look only at files the run created or changed.
