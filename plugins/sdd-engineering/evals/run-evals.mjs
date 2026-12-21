@@ -229,6 +229,11 @@ function runOnce(testCase, opts) {
     usage: parsed && parsed.usage ? parsed.usage : null,
     num_turns: parsed && typeof parsed.num_turns === 'number' ? parsed.num_turns : null,
     duration_ms: parsed && typeof parsed.duration_ms === 'number' ? parsed.duration_ms : wall,
+    // Per-model token totals and subagent statistics cover the whole run, subagents included;
+    // `usage` above is the top-level session only.
+    model_usage: parsed && parsed.modelUsage ? parsed.modelUsage : null,
+    subagent_stats: parsed && parsed.subagent_stats ? parsed.subagent_stats : null,
+    duration_api_ms: parsed && typeof parsed.duration_api_ms === 'number' ? parsed.duration_api_ms : null,
     wall_ms: wall,
     checks,
   };
