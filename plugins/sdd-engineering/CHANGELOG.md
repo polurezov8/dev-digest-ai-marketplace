@@ -15,7 +15,7 @@ All notable changes to this plugin are documented here. The format follows [Keep
 ### Fixed
 - None.
 
-## [1.0.0]
+## [1.0.0] - 2026-12-21
 
 ### Added
 - `spec-creator` agent: writes `spec.md` (what and why, EARS acceptance criteria `AC-n`, six clarification categories, nine-box self-check). Read-write, one path.
