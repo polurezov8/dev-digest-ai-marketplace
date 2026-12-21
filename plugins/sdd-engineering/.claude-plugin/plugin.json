@@ -1,6 +1,6 @@
 {
   "name": "sdd-engineering",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A spec-driven development workflow: spec-creator writes the spec, implementation-planner plans it, implementer builds one task at a time, plan-verifier checks the result against the acceptance criteria. Skills run-plan, workflow-retro and engineering-insights drive and review it.",
   "author": {
     "name": "dev-digest-ai-marketplace maintainers"

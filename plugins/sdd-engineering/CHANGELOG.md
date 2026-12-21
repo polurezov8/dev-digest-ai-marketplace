@@ -2,6 +2,19 @@
 
 All notable changes to this plugin are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the plugin uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-21
+
+### Added
+- `spec-creator` rule "Every requirement covered": the spec template gains a `## Requirement coverage` table (R-n to AC ids), and a spec with an uncovered requirement stays `Status: draft` and is not proposed for approval.
+- Two evals: `requirement-coverage-complete` and `requirement-coverage-gap` (six cases in all).
+
+### Changed
+- Redundant instructions inside the four agent prompts merged: about 8 percent fewer prompt bytes, no behaviour change.
+- `spec-creator` and `implementation-planner` run on `sonnet` instead of `opus` (frontmatter `model`). On the same eval set and the same session model, the spec case cost 42 percent less, the plan case 45 percent less and the three-case SDD scenario 45 percent less, with every check still passing (see `docs/COST-BASELINE.md`). Teams that want the stronger model for hard specs can set `model: opus` back in their own copy.
+
+### Fixed
+- None.
+
 ## [1.0.0]
 
 ### Added

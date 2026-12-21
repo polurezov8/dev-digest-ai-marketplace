@@ -1,9 +1,9 @@
 # sdd-engineering
 
-Version 1.0.0. A spec-driven development (SDD) workflow for Claude Code: write the spec, plan it, build it task by task, verify it against the acceptance criteria.
+Version 1.1.0. A spec-driven development (SDD) workflow for Claude Code: write the spec, plan it, build it task by task, verify it against the acceptance criteria.
 
 ## Use case
-You want a feature to go from request to merged code with a paper trail an engineer can check: a spec with numbered acceptance criteria (`AC-1`, `AC-2`, ...), a plan whose every task names the criteria it serves and the test that proves it, one implementer run per task, and an independent verification that walks AC to task to test to commit. Each step runs in a fresh agent with no memory of the others, so the files carry the whole hand-off.
+You want a feature to go from request to merged code with a paper trail an engineer can check: a spec with numbered acceptance criteria (`AC-1`, `AC-2`, ...), a plan whose every task names the criteria it serves and the test that proves it, one implementer run per task, and an independent verification that walks AC to task to test to commit. Each step runs in a fresh agent with no memory of the others, so the files carry the whole hand-off. A spec is complete only when every stated requirement maps to an acceptance criterion in its `## Requirement coverage` table; an uncovered requirement keeps it `Status: draft`.
 
 ## How the workflow chains
 ```text
@@ -86,9 +86,9 @@ After a run, if you want its numbers: `/sdd-engineering:workflow-retro <label>` 
 claude plugin validate ./plugins/sdd-engineering --strict
 claude plugin list --json
 ```
-The list shows `sdd-engineering` at `1.0.0`, enabled, with no dependency errors. In a session, `/agents` shows `sdd-engineering:spec-creator`, `sdd-engineering:implementation-planner`, `sdd-engineering:implementer` and `sdd-engineering:plan-verifier`.
+The list shows `sdd-engineering` at `1.1.0`, enabled, with no dependency errors. In a session, `/agents` shows `sdd-engineering:spec-creator`, `sdd-engineering:implementation-planner`, `sdd-engineering:implementer` and `sdd-engineering:plan-verifier`.
 
-Behaviour evals (a fixture project, four cases: a spec, a plan, a negative unrelated request, and the spec-to-plan workflow):
+Behaviour evals (a fixture project, six cases: a spec, a plan, a negative unrelated request, the spec-to-plan workflow, and two requirement-coverage cases):
 ```bash
 node plugins/sdd-engineering/evals/run-evals.mjs --dry-run        # shape check only, no model, free
 node plugins/sdd-engineering/evals/run-evals.mjs                  # real run, costs tokens

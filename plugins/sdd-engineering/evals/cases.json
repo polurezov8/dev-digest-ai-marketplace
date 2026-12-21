@@ -1,7 +1,7 @@
 {
   "version": 1,
   "plugin": "sdd-engineering",
-  "description": "Behaviour cases for sdd-engineering 1.0.0. Deterministic assertions only (file and regex checks, no model judge). Each case runs in a temporary copy of evals/fixture; setup_files are written into that copy before the run.",
+  "description": "Behaviour cases for sdd-engineering 1.1.0. Deterministic assertions only (file and regex checks, no model judge). Each case runs in a temporary copy of evals/fixture; setup_files are written into that copy before the run.",
   "cases": [
     {
       "id": "spec-creator-positive",
@@ -70,6 +70,39 @@
         { "type": "file_matches", "target": "docs/specs/*/plan.md", "pattern": "npm test" },
         { "type": "file_matches", "target": "docs/specs/*/plan.md", "pattern": "SPEC-2026-01-15-" },
         { "type": "only_changed", "allow": ["docs/specs/*/*.md"] }
+      ]
+    },
+    {
+      "id": "requirement-coverage-complete",
+      "kind": "positive",
+      "description": "Three clearly testable requirements: spec-creator writes a Requirement coverage table in which R-1, R-2 and R-3 each map to an AC, with no UNCOVERED row, and changes nothing else.",
+      "prompt": "Today is 2026-01-15 and the owner is Sam. Use the spec-creator agent to write a spec for a new function truncate(text, max) in this library. Requirements: (1) when text is no longer than max, the text is returned unchanged; (2) when text is longer than max, the result is exactly max characters long and ends with an ellipsis character; (3) when max is 0, the result is the empty string. Nobody can answer questions in this run: use your recommended defaults and do not ask anything. Do not write a plan and do not change any code.",
+      "setup_files": {},
+      "expected_artifacts": ["docs/specs/*/spec.md"],
+      "assertions": [
+        { "type": "file_matches", "target": "docs/specs/*/spec.md", "pattern": "^## Requirement coverage", "flags": "m" },
+        { "type": "file_matches", "target": "docs/specs/*/spec.md", "pattern": "^\\|\\s*R-1\\b[^\\n]*AC-\\d+", "flags": "m" },
+        { "type": "file_matches", "target": "docs/specs/*/spec.md", "pattern": "^\\|\\s*R-2\\b[^\\n]*AC-\\d+", "flags": "m" },
+        { "type": "file_matches", "target": "docs/specs/*/spec.md", "pattern": "^\\|\\s*R-3\\b[^\\n]*AC-\\d+", "flags": "m" },
+        { "type": "file_not_matches", "target": "docs/specs/*/spec.md", "pattern": "UNCOVERED" },
+        { "type": "no_file", "target": "docs/specs/*/plan.md" },
+        { "type": "only_changed", "allow": ["docs/specs/*/*.md"]}
+      ]
+    },
+    {
+      "id": "requirement-coverage-gap",
+      "kind": "positive",
+      "description": "A requirement with no measure (\"feel fast\"): spec-creator does not invent a number, keeps Status: draft and leaves the gap visible in the Requirement coverage section.",
+      "prompt": "Today is 2026-01-15 and the owner is Sam. Use the spec-creator agent to write a spec for a new function truncate(text, max) in this library. Requirements: (1) when text is no longer than max, the text is returned unchanged; (2) when text is longer than max, the result is exactly max characters long and ends with an ellipsis character; (3) it should feel fast. The owner gave no number for requirement 3. Do not invent a number, and keep every unresolved item visible in the spec. Nobody can answer questions in this run: use your recommended defaults for everything else and do not ask anything. Do not write a plan and do not change any code.",
+      "setup_files": {},
+      "expected_artifacts": ["docs/specs/*/spec.md"],
+      "assertions": [
+        { "type": "file_matches", "target": "docs/specs/*/spec.md", "pattern": "^## Requirement coverage", "flags": "m" },
+        { "type": "file_matches", "target": "docs/specs/*/spec.md", "pattern": "Status:\\s*draft", "flags": "i" },
+        { "type": "file_not_matches", "target": "docs/specs/*/spec.md", "pattern": "Status:\\s*approved", "flags": "i" },
+        { "type": "file_matches", "target": "docs/specs/*/spec.md", "pattern": "^## Requirement coverage(?:(?!^## )[\\s\\S])*?(?:UNCOVERED|NEEDS CLARIFICATION)", "flags": "m" },
+        { "type": "no_file", "target": "docs/specs/*/plan.md" },
+        { "type": "only_changed", "allow": ["docs/specs/*/*.md"]}
       ]
     }
   ]

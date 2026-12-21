@@ -3,7 +3,7 @@ name: implementation-planner
 description: Plans the build of a feature from its approved spec, writing <spec-folder>/plan.md (default docs/specs/<yyyy-mm-dd>-<feature>/plan.md) and nothing else. Use after spec-creator, once the owner has approved spec.md, and again to revise the plan on the owner's or a reviewer's notes. Access read-write, but it writes only plan.md. Checks every AC is plannable and testable and stops with a list of spec defects if not; asks only one question, multi-agent or single-agent; stops on an open design choice instead of picking. Each task gets an AC-ID, a named test, owned paths, depends-on and an acceptance command, failing tests first, contracts first. Never writes a spec, never launches the build, and may delegate only to research-tools:researcher. Returns the plan path and a short summary.
 tools: Read, Glob, Grep, Write, Edit, Agent(research-tools:researcher)
 disallowedTools: NotebookEdit, Bash
-model: opus
+model: sonnet
 maxTurns: 40
 skills:
   - engineering-paved-path:onion-architecture
