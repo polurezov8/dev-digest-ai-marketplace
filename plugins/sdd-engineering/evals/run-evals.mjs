@@ -130,7 +130,9 @@ function matching(files, pattern) {
 // ---------- assertions ----------
 
 function evaluate(assertion, ctx) {
-  const files = walk(ctx.dir);
+  // In installed mode the project already holds other files (for example earlier specs), so path
+  // patterns look only at files this run created or changed.
+  const files = ctx.installed ? walk(ctx.dir).filter((f) => !ctx.before.has(f) || ctx.before.get(f) !== ctx.after.get(f)) : walk(ctx.dir);
   const withText = (hit) => readFileSync(join(ctx.dir, hit), 'utf8');
   switch (assertion.type) {
     case 'file_exists': {
@@ -194,9 +196,14 @@ function installedVersions(dir, opts) {
   } catch { return []; }
 }
 
-function cleanInstalled(dir, before) {
+function cleanInstalled(dir, before, setupRels = []) {
   // Remove what the run created; restore tracked files it modified. Never `git clean`:
   // the project may hold untracked files of its own (for example .claude/).
+  for (const rel of setupRels) {
+    rmSync(join(dir, rel), { force: true });
+    let up = dirname(join(dir, rel));
+    while (up !== dir) { try { rmdirSync(up); } catch { break; } up = dirname(up); }
+  }
   const after = snapshot(dir);
   for (const rel of after.keys()) {
     if (!before.has(rel)) {
@@ -242,11 +249,11 @@ function runOnce(testCase, opts) {
   }
   const result = parsed && typeof parsed.result === 'string' ? parsed.result : '';
   const after = snapshot(dir);
-  const ctx = { dir, before, after, result };
+  const ctx = { dir, before, after, result, installed: Boolean(installed) };
 
   const checks = [];
   for (const art of testCase.expected_artifacts || []) {
-    const hit = matching(walk(dir), art).length > 0;
+    const hit = matching(installed ? walk(dir).filter((f) => !before.has(f) || before.get(f) !== after.get(f)) : walk(dir), art).length > 0;
     checks.push({ type: 'expected_artifact', target: art, ok: hit, detail: hit ? 'present' : 'missing' });
   }
   for (const a of testCase.assertions) checks.push({ type: a.type, target: a.target || a.pattern || null, ...evaluate(a, ctx) });
@@ -268,7 +275,7 @@ function runOnce(testCase, opts) {
     wall_ms: wall,
     checks,
   };
-  if (installed) { record.installed_plugins = installedVersions(dir, opts); cleanInstalled(dir, before); }
+  if (installed) { record.installed_plugins = installedVersions(dir, opts); cleanInstalled(dir, before, Object.keys(testCase.setup_files || {})); }
   else if (opts.keep) record.project_dir = dir;
   else rmSync(dir, { recursive: true, force: true });
   return record;
