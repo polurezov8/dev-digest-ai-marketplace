@@ -37,6 +37,7 @@ Where a product-specific rule was removed, the component takes an explicit input
 - Files inside the plugin: `${CLAUDE_PLUGIN_ROOT}/...`.
 - Scripts that belong to a skill: `${CLAUDE_SKILL_DIR}/...`.
 - Components of other plugins: by namespace, and only of plugins listed in `dependencies`.
+- Do not make an agent depend on reading a file outside the project at run time (for example a template in the plugin directory that the agent must `Read` on demand). A non-interactive run denies that read unless the operator allows it, and the agent then stops or improvises. We measured this: moving the spec template into an on-demand reference file made `spec-creator` fail its eval in 3 of 3 runs (see `docs/COST-BASELINE.md`). Keep what an agent needs every run inside the agent file; use references only for material that is optional and whose absence the agent can report.
 
 ## Agents
 

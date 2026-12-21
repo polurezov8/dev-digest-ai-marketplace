@@ -30,9 +30,11 @@ Installing `sdd-engineering` pulls in the other three automatically.
 Run in the project that should get the plugins. Project scope writes to `.claude/settings.json`, so the change goes through a pull request and the whole team gets the same set.
 
 ```sh
-claude plugin marketplace add polurezov8/dev-digest-ai-marketplace --scope project
+claude plugin marketplace add https://github.com/polurezov8/dev-digest-ai-marketplace.git --scope project
 claude plugin install sdd-engineering@dev-digest-ai-marketplace --scope project
 ```
+
+The `owner/repo` shorthand (`polurezov8/dev-digest-ai-marketplace`) also works, but Claude Code then looks up release tags over SSH; on a machine without a GitHub SSH key it falls back to the marketplace copy and warns. The HTTPS URL above resolves the dependency tags without a key.
 
 Then, inside a running Claude Code session, load the plugins without restarting:
 
