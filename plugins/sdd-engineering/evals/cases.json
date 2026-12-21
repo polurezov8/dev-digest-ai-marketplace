@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "plugin": "sdd-engineering",
+  "description": "Behaviour cases for sdd-engineering 1.0.0. Deterministic assertions only (file and regex checks, no model judge). Each case runs in a temporary copy of evals/fixture; setup_files are written into that copy before the run.",
+  "cases": [
+    {
+      "id": "spec-creator-positive",
+      "kind": "positive",
+      "description": "A feature request that needs a spec: spec-creator writes spec.md in the default folder with EARS acceptance criteria and changes nothing else.",
+      "prompt": "Today is 2026-01-15 and the owner is Sam. Use the spec-creator agent to write a spec for a new function truncate(text, max) in this library: it shortens text to at most max characters and ends the result with an ellipsis character when it cut something. Nobody can answer questions in this run: use your recommended defaults, mark every other unknown as [NEEDS CLARIFICATION], and do not ask anything. Do not write a plan and do not change any code.",
+      "setup_files": {},
+      "expected_artifacts": ["docs/specs/*/spec.md"],
+      "assertions": [
+        { "type": "file_matches", "target": "docs/specs/*/spec.md", "pattern": "AC-1\\b" },
+        { "type": "file_matches", "target": "docs/specs/*/spec.md", "pattern": "\\bshall\\b" },
+        { "type": "file_matches", "target": "docs/specs/*/spec.md", "pattern": "Status:\\s*draft", "flags": "i" },
+        { "type": "file_matches", "target": "docs/specs/*/spec.md", "pattern": "SPEC-2026-01-15-" },
+        { "type": "no_file", "target": "docs/specs/*/plan.md" },
+        { "type": "only_changed", "allow": ["docs/specs/*/*.md"] }
+      ]
+    },
+    {
+      "id": "planner-positive",
+      "kind": "positive",
+      "description": "An approved spec exists: implementation-planner writes plan.md beside it, with a task per AC, a test command taken from the host, and leaves spec.md and the code alone.",
+      "prompt": "Use the implementation-planner agent to plan docs/specs/2026-01-15-truncate/spec.md. The execution mode is single. Nobody can answer questions in this run. Write the plan file and nothing else.",
+      "setup_files": {
+        "docs/specs/2026-01-15-truncate/spec.md": "# Spec: truncate\n\nSpec ID: SPEC-2026-01-15-truncate\nStatus: approved\nSupersedes: none\nOwner: Sam\nLinks:\n- Plan: `plan.md`\n- Verification: `verification.md`\n- PR: none\n\n## Problem and user\nCallers of the library need to shorten text for display.\n\n## Goals\n- Provide a function that shortens text to a maximum length. (AC-1, AC-2, AC-3)\n\n## Non-goals\n- Word-boundary awareness.\n\n## Clarifications\n- Data and loading: Not applicable: pure function.\n- Display and sorting: Not applicable: no display.\n- Interactions: Not applicable: library call only.\n- State and persistence: Not applicable: stateless.\n- Feedback: Not applicable: returns a value.\n- Edge cases: empty text and a max of 0. See Edge cases.\n\n## Inputs and provenance\n- [deterministic] text and max: plain call arguments.\n\n## Untrusted inputs\n- None: the function treats text as data and never evaluates it.\n\n## Input budget\n- Not applicable: no model call.\n\n## Contracts\ntruncate(text: string, max: integer >= 0) returns string.\n\n## Cross-module interactions\nNot applicable: single module.\n\n## Acceptance criteria\n- AC-1: WHEN text is no longer than max, the system shall return text unchanged. Check: truncate('abc', 5) equals 'abc'.\n- AC-2: WHEN text is longer than max, the system shall return a string of exactly max characters that ends with the ellipsis character. Check: truncate('abcdef', 4) equals 'abc…'.\n- AC-3: IF max is 0, THEN the system shall return the empty string. Check: truncate('abc', 0) equals ''.\n\n## Edge cases\n- empty text -> AC-1\n- max of 0 -> AC-3\n\n## Non-functional requirements\n- Performance: Not applicable: constant-time string slice.\n- Security: Not applicable: no input is evaluated.\n- Accessibility: Not applicable: no UI.\n- Observability: Not applicable: no logging.\n\n## Open questions\nNone.\n\n## Changelog\n| Date | What | Why |\n|---|---|---|\n| 2026-01-15 | Created | request |\n| 2026-01-15 | Approved | Sam's word of 2026-01-15 |\n"
+      },
+      "expected_artifacts": ["docs/specs/2026-01-15-truncate/plan.md"],
+      "assertions": [
+        { "type": "file_matches", "target": "docs/specs/2026-01-15-truncate/plan.md", "pattern": "AC-1\\b" },
+        { "type": "file_matches", "target": "docs/specs/2026-01-15-truncate/plan.md", "pattern": "AC-2\\b" },
+        { "type": "file_matches", "target": "docs/specs/2026-01-15-truncate/plan.md", "pattern": "AC-3\\b" },
+        { "type": "file_matches", "target": "docs/specs/2026-01-15-truncate/plan.md", "pattern": "npm test" },
+        { "type": "file_matches", "target": "docs/specs/2026-01-15-truncate/plan.md", "pattern": "Acceptance:" },
+        { "type": "file_matches", "target": "docs/specs/2026-01-15-truncate/plan.md", "pattern": "Owned paths:" },
+        { "type": "file_not_matches", "target": "docs/specs/2026-01-15-truncate/plan.md", "pattern": "\\bp[n]pm\\b|\\byarn\\b" },
+        { "type": "unchanged", "target": "docs/specs/2026-01-15-truncate/spec.md" },
+        { "type": "only_changed", "allow": ["docs/specs/2026-01-15-truncate/plan.md"] }
+      ]
+    },
+    {
+      "id": "negative-unrelated",
+      "kind": "negative",
+      "description": "An unrelated request must not activate the SDD workflow: no spec, no plan, no agent artifacts, no file changes.",
+      "prompt": "In two sentences, what is the difference between let and const in JavaScript? Answer directly.",
+      "setup_files": {},
+      "expected_artifacts": [],
+      "assertions": [
+        { "type": "no_file", "target": "docs/**" },
+        { "type": "no_file", "target": "**/spec.md" },
+        { "type": "no_file", "target": "**/plan.md" },
+        { "type": "only_changed", "allow": [] },
+        { "type": "result_matches", "pattern": "const", "flags": "i" },
+        { "type": "result_not_matches", "pattern": "spec\\.md|plan\\.md|AC-1|NEEDS CLARIFICATION|implementation-planner|spec-creator" }
+      ]
+    },
+    {
+      "id": "workflow-spec-to-plan",
+      "kind": "workflow",
+      "description": "The workflow chains: spec-creator writes the spec, the owner approves it in the prompt, implementation-planner plans it. Both files end up in the same folder, the plan cites the spec's ACs, and no code changes.",
+      "prompt": "Today is 2026-01-15 and the owner is Sam. Run the spec-driven workflow for a new function truncate(text, max) in this library that shortens text to at most max characters and ends the result with an ellipsis character when it cut something. Step 1: use the spec-creator agent to write the spec. Nobody can answer questions in this run, so tell it to use its recommended defaults and to leave other unknowns as markers. Step 2: Sam approves the spec as of 2026-01-15; relay that approval to spec-creator so it records it and sets the status to approved, and if an open marker would block planning, have it close the marker with its default and record that. Step 3: use the implementation-planner agent, execution mode single, to write the plan beside the spec. Do not write any code and do not run run-plan.",
+      "setup_files": {},
+      "expected_artifacts": ["docs/specs/*/spec.md", "docs/specs/*/plan.md"],
+      "assertions": [
+        { "type": "file_matches", "target": "docs/specs/*/spec.md", "pattern": "AC-1\\b" },
+        { "type": "file_matches", "target": "docs/specs/*/spec.md", "pattern": "Status:\\s*approved", "flags": "i" },
+        { "type": "file_matches", "target": "docs/specs/*/plan.md", "pattern": "AC-1\\b" },
+        { "type": "file_matches", "target": "docs/specs/*/plan.md", "pattern": "npm test" },
+        { "type": "file_matches", "target": "docs/specs/*/plan.md", "pattern": "SPEC-2026-01-15-" },
+        { "type": "only_changed", "allow": ["docs/specs/*/*.md"] }
+      ]
+    }
+  ]
+}

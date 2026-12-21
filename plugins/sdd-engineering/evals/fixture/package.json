@@ -1,0 +1,10 @@
+{
+  "name": "eval-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A tiny project used only by the sdd-engineering evals.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

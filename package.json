@@ -1,0 +1,10 @@
+{
+  "name": "dev-digest-ai-marketplace",
+  "private": true,
+  "description": "Claude Code plugin marketplace. Root scripts only; the catalog site has its own package.json in site/.",
+  "scripts": {
+    "build:index": "node scripts/build-index.mjs",
+    "site:dev": "npm --prefix site run dev",
+    "site:build": "npm --prefix site run build"
+  }
+}

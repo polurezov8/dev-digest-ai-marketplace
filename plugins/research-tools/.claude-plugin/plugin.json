@@ -1,0 +1,11 @@
+{
+  "name": "research-tools",
+  "version": "1.0.0",
+  "description": "A read-only researcher agent that answers questions from the host repository (path:line) or from current web docs (URL) and returns a short, cited report.",
+  "author": {
+    "name": "dev-digest-ai-marketplace maintainers"
+  },
+  "license": "MIT",
+  "keywords": ["research", "read-only", "agent", "citations", "documentation"],
+  "dependencies": []
+}

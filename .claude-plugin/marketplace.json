@@ -1,0 +1,31 @@
+{
+  "name": "dev-digest-ai-marketplace",
+  "owner": {
+    "name": "polurezov8"
+  },
+  "metadata": {
+    "description": "A team marketplace for Claude Code: a spec-driven development harness as four plugins."
+  },
+  "plugins": [
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "description": "Shared engineering skills: React, Next.js, Fastify, onion and frontend architecture, Drizzle, PostgreSQL, Zod, TypeScript, security and diagrams."
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "description": "A read-only researcher agent that investigates a codebase or a question and reports findings with sources."
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "description": "An architecture reviewer agent that checks a change against the host repository's own architecture documents."
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "description": "A spec-driven development harness: spec, plan, implement and verify agents, plan runner, retro and insights skills, plus behaviour evals."
+    }
+  ]
+}

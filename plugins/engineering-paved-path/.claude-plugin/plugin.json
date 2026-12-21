@@ -1,0 +1,10 @@
+{
+  "name": "engineering-paved-path",
+  "version": "1.0.0",
+  "description": "Shared engineering skills for TypeScript web teams: React, Next.js, Fastify, onion and frontend architecture, Drizzle, PostgreSQL, Zod, TypeScript, type-driven design, security and Mermaid diagrams.",
+  "author": {
+    "name": "polurezov8"
+  },
+  "license": "MIT",
+  "keywords": ["skills", "react", "nextjs", "fastify", "typescript", "zod", "drizzle", "postgresql", "architecture", "security", "mermaid"]
+}

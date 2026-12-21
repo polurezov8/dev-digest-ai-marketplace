@@ -1,0 +1,39 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # actions/checkout v5.1.0
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+
+      - name: Install Claude Code CLI (validation only, no model calls)
+        run: npm install -g @anthropic-ai/claude-code@2.1.353
+
+      - name: Validate marketplace
+        run: claude plugin validate . --strict
+
+      - name: Validate each plugin
+        run: |
+          set -euo pipefail
+          for dir in plugins/*/; do
+            echo "== $dir"
+            claude plugin validate "$dir" --strict
+          done
+
+      - name: Leak gate
+        run: node scripts/check-no-leaks.mjs
+
+      - name: Evals schema check (dry run, no model)
+        run: node plugins/sdd-engineering/evals/run-evals.mjs --dry-run

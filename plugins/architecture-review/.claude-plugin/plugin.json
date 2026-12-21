@@ -1,0 +1,13 @@
+{
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "description": "Read-only architecture reviewer that checks a set of changed files against the architecture rules documented in the host repository, with a PASS or FAIL gate.",
+  "author": {
+    "name": "Platform Engineering"
+  },
+  "license": "MIT",
+  "keywords": ["architecture", "code-review", "layering", "dependencies", "read-only"],
+  "dependencies": [
+    { "name": "engineering-paved-path", "version": "^1.0.0" }
+  ]
+}

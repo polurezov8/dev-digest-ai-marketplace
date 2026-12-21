@@ -1,0 +1,8 @@
+# Default owner for everything in the repository.
+* @polurezov8
+
+# Plugin paths.
+/plugins/engineering-paved-path/ @polurezov8
+/plugins/research-tools/ @polurezov8
+/plugins/architecture-review/ @polurezov8
+/plugins/sdd-engineering/ @polurezov8
