@@ -16,8 +16,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // Intentional exceptions: repo-relative path -> rule ids that are not checked there.
 // "*" means all rules. Add an entry only with a reason.
 const ALLOWLIST = new Map([
-  // The build contract names every forbidden string on purpose.
-  ["docs/SPEC.md", ["*"]],
+  // The build contract names the product strings on purpose (provenance is public). Path, secret, person and language rules still apply.
+  ["docs/SPEC.md", ["product-name", "product-name-hyphen", "product-module", "product-package", "product-dir", "product-spec-path", "package-manager", "course-word"]],
   // This script holds the pattern list itself.
   ["scripts/check-no-leaks.mjs", ["*"]],
   // The English translations file is the only place site strings live.
@@ -38,7 +38,7 @@ const FORBIDDEN_STRINGS = [
   ["package-manager", /\bpnpm\b/i],
   ["product-spec-path", /(^|[^\/\w])specs\/(<date>|\d{4}-\d{2}-\d{2}|YYYY-MM-DD)[-\w<>]*\//],
   ["course-word", /\b(course|homework)\b/i],
-  ["person-or-org", /\b(polyriezov|nibble|aikido|neoversity|goit)\b/i],
+  ["person-or-org", /\b(polyriezov|nibble|aikido|neoversity|goit|head-of-engineering|makeheadway|headway)\b/i],
 ];
 
 const SECRET_PATTERNS = [

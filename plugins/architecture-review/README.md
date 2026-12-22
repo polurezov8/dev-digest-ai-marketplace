@@ -25,7 +25,7 @@ The agent has no Write, Edit, Bash or Agent tool and never changes files. It pre
 
 ## Install (project scope)
 ```bash
-claude plugin marketplace add polurezov8/dev-digest-ai-marketplace
+claude plugin marketplace add https://github.com/polurezov8/dev-digest-ai-marketplace.git --scope project
 claude plugin install architecture-review@dev-digest-ai-marketplace --scope project
 ```
 The dependency `engineering-paved-path` is resolved from the same marketplace.

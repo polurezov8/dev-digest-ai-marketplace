@@ -23,7 +23,7 @@ No dependencies on other plugins.
 
 ## Install (project scope)
 ```bash
-claude plugin marketplace add polurezov8/dev-digest-ai-marketplace
+claude plugin marketplace add https://github.com/polurezov8/dev-digest-ai-marketplace.git --scope project
 claude plugin install research-tools@dev-digest-ai-marketplace --scope project
 ```
 

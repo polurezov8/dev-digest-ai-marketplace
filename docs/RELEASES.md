@@ -50,7 +50,7 @@ After a catalog update alone, nothing changes for the user. After a plugin updat
 ## Channels
 
 - `main` is `latest`: the newest released plugins.
-- `stable`: a branch whose marketplace file is named `dev-digest-ai-marketplace-stable` and is pinned at the 1.0.0 commit. It keeps the same four plugins at their 1.0.0 content.
+- `stable`: a branch whose marketplace file is named `dev-digest-ai-marketplace-stable` and is branched from the 1.0.0 commit. It keeps the same four plugins at their 1.0.0 content.
 
 Create the stable branch once, from the commit that carries all four `--v1.0.0` tags:
 
@@ -64,7 +64,7 @@ git push origin stable
 Users add it with the `#stable` ref:
 
 ```sh
-claude plugin marketplace add polurezov8/dev-digest-ai-marketplace#stable --scope project
+claude plugin marketplace add https://github.com/polurezov8/dev-digest-ai-marketplace.git#stable --scope project
 claude plugin install sdd-engineering@dev-digest-ai-marketplace-stable --scope project
 ```
 
@@ -76,7 +76,7 @@ Claude Code has no rollback command. Going back is a reinstall from a channel th
 
 1. Remove the current plugin: `claude plugin uninstall sdd-engineering@dev-digest-ai-marketplace --scope project`.
 2. Remove the current marketplace: `claude plugin marketplace remove dev-digest-ai-marketplace`.
-3. Add the stable channel: `claude plugin marketplace add polurezov8/dev-digest-ai-marketplace#stable --scope project`.
+3. Add the stable channel: `claude plugin marketplace add https://github.com/polurezov8/dev-digest-ai-marketplace.git#stable --scope project`.
 4. Install: `claude plugin install sdd-engineering@dev-digest-ai-marketplace-stable --scope project`.
 5. Run `/reload-plugins`.
 6. Run the smoke eval and check `claude plugin list --json` for dependency errors.
@@ -92,7 +92,7 @@ Rollback restores plugin content only. It does not clean up what a plugin did: h
 
 ## Rehearsal log
 
-Rehearsed on 2026-12-21 in a separate project that had its own `CLAUDE.md` and tests and none of these plugins (project scope, Claude Code 2.1.353). The reports are in `docs/evidence/`.
+Rehearsed on 2026-12-21 in a separate project that had its own `CLAUDE.md` and tests and none of these plugins (project scope, Claude Code 2.1.353 as noted by hand; the reports do not record the CLI version). The reports are in `docs/evidence/`.
 
 | Step | Command or check | Result |
 |---|---|---|

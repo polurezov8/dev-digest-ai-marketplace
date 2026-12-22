@@ -58,7 +58,7 @@ The plugin knows nothing about your repository. These are the inputs it reads, a
 
 ## Install (project scope)
 ```bash
-claude plugin marketplace add polurezov8/dev-digest-ai-marketplace
+claude plugin marketplace add https://github.com/polurezov8/dev-digest-ai-marketplace.git --scope project
 claude plugin install sdd-engineering@dev-digest-ai-marketplace --scope project
 ```
 Project scope writes the plugin and its dependencies into the project's `.claude/settings.json`; commit that file so the team gets the same set.

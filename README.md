@@ -68,7 +68,7 @@ Auto-update is off by default for third-party marketplaces. Turn it on per marke
 `main` is the `latest` channel. The branch `stable` carries a marketplace named `dev-digest-ai-marketplace-stable` that stays on the 1.0.0 release. Use it to stay on a known-good version or to roll back:
 
 ```sh
-claude plugin marketplace add polurezov8/dev-digest-ai-marketplace#stable --scope project
+claude plugin marketplace add https://github.com/polurezov8/dev-digest-ai-marketplace.git#stable --scope project
 claude plugin install sdd-engineering@dev-digest-ai-marketplace-stable --scope project
 ```
 
