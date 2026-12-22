@@ -8,11 +8,11 @@ Measured on 2026-12-21 with `plugins/sdd-engineering/evals/run-evals.mjs`. Repor
 
 **Setup (identical for every row).**
 - Claude Code 2.1.353, session model `sonnet` (Sonnet 5.5), `claude -p --output-format json`, three runs per case, `--max-budget-usd 2` per run.
-- User settings, user plugins and user MCP servers are switched off (`--setting-sources project,local --strict-mcp-config`), so the cost comes from the four marketplace plugins and the fixture only. Without this isolation a trivial call cost $0.39 on the author's machine instead of $0.09.
-- Plugins load from the checked-out directory (`--plugin-dir`), so each row measures exactly one commit.
+- User settings, user plugins and user MCP servers are switched off (`--setting-sources project,local --strict-mcp-config`), so the cost comes from the four marketplace plugins and the fixture only.
+- Plugins load from the checked-out directory (`--plugin-dir`), so each row measures the tree that was checked out when it ran. The reports do not record a commit; the table below names the commit or tree each row used, and variant A's tree was not kept.
 - The agents pin their own model in frontmatter (`model:` in `agents/*.md`). Subagent cost is inside the totals.
 
-**What is recorded per run** (`run-evals.mjs` report, field in brackets): plugin and commit (the report is stored with the commit that produced it); model (`model_usage` keys); input, output, cache-read and cache-write tokens of the whole run, subagents included (`model_usage`); number of subagents spawned (`subagent_stats.spawned`); wall-clock time (`wall_ms`); estimated cost (`total_cost_usd`); pass or fail with the individual checks (`checks`). Median and p95 are computed from the three runs, so p95 is the worst run.
+**What is recorded per run** (`run-evals.mjs` report, field in brackets): plugin name and generation time; model (`model_usage` keys); input, output, cache-read and cache-write tokens of the whole run, subagents included (`model_usage`); number of subagents spawned (`subagent_stats.spawned`); wall-clock time (`wall_ms`); estimated cost (`total_cost_usd`); pass or fail with the individual checks (`checks`). Median and p95 are computed from the three runs, so p95 is the worst run.
 
 **Cost per successful workflow.** The total cost of the scenario runs divided by the number of scenario passes. One scenario pass is a run index where all three scenario cases passed. A run that fails is paid for and counted in the cost, not in the successes, so a cheap failing variant cannot look good.
 
@@ -20,7 +20,7 @@ Measured on 2026-12-21 with `plugins/sdd-engineering/evals/run-evals.mjs`. Repor
 
 **Limits, stated plainly.**
 - The cost is Claude Code's own list-price estimate (`costBasis: list`), not a provider invoice; the author runs on a subscription, so there is no billing record to reconcile against.
-- Three runs per case is a small sample. Two repeats of the same baseline differed by 0.2 percent in total ($5.1203 and $5.1325) and by up to 6 percent per case (the first repeat's report was not kept: it lacked the whole-run token fields), so differences under about 6 percent are noise.
+- Three runs per case is a small sample. Two repeats of the same baseline differed by 0.2 percent in total ($5.1203 and $5.1325) and by up to 6 percent per case (the first repeat's report was not kept: it lacked the whole-run token fields, so these two figures are unverified), so differences under about 6 percent are treated as noise.
 - The gate checks structure and rules, not the quality of the findings or of the spec's reasoning. It cannot detect a missed critical issue inside a spec. Before the optimisation below is declared safe for a real team, run it for a week on real work (the 30-day rollout's beta stage) and compare accepted specs.
 
 ## Baseline: `sdd-engineering@1.0.0`
@@ -38,7 +38,7 @@ Plugin sdd-engineering, 3 run(s) per case, generated 2026-12-21T14:26:16.988Z. P
 SDD scenario (spec-creator-positive + planner-positive + workflow-spec-to-plan, one pass per run index): 3 of 3 passes succeeded; total cost $4.9927; **cost per successful scenario $1.6642**; median cost of one scenario pass $1.6722.
 
 
-In every case the two writing agents (`spec-creator`, `implementation-planner`) ran on Opus because their frontmatter pins it; Opus is about 80 percent of the spec and plan cost (for example the spec case: $0.356 Opus, $0.080 Sonnet).
+In every case the two writing agents (`spec-creator`, `implementation-planner`) ran on Opus because their frontmatter pins it; Opus is about 82 percent of the spec and plan cost (for example the spec case: $0.356 Opus, $0.080 Sonnet).
 
 **Baseline number: $1.66 per successful SDD scenario (median $1.67, three of three passed), 304 s of wall-clock per scenario.**
 
@@ -48,7 +48,7 @@ One change at a time, against the same eval set and the same session model.
 
 | Variant | Change | Passed | Scenario cost per success | Verdict |
 |---|---|---|---|---|
-| A | move the spec and plan templates and the shared rules into `skills/sdd-reference/references/*.md`, read on demand (prompts 25 percent smaller) | 6 of 12 | none: 0 scenario passes, $6.13 spent | rejected, gate red |
+| A | move the spec and plan templates and the shared rules into `skills/sdd-reference/references/*.md`, read on demand (prompts about 25 percent smaller, measured on a tree that was not kept, unverified) | 6 of 12 | none: 0 scenario passes, $6.13 spent | rejected, gate red |
 | B | merge redundant instructions inside the four agent prompts, inline (8.4 percent fewer bytes) | 12 of 12 | $1.76 (+5.5 percent) | no saving, within noise; kept as harmless clean-up |
 | C | run `spec-creator` and `implementation-planner` on `sonnet` instead of `opus` (frontmatter `model`) | 12 of 12 | $0.89 (-46 percent) | accepted |
 
@@ -56,7 +56,7 @@ One change at a time, against the same eval set and the same session model.
 
 **Variant B** is a legitimate dedupe that the lab suggested, but on these prompts it saves nothing measurable: median cost per case moved by -4.5, -1.8 and -1.2 percent and one workflow run was a slow outlier ($1.23). It is shipped inside 1.1.0 because it passed the gate and shortens the prompts, but it is not claimed as a saving.
 
-**Variant C is the optimisation.** One change (the lever "route by difficulty"), nothing else:
+**Variant C is the optimisation.** One change on purpose (the lever "route by difficulty"). Its report was measured on top of variant B's dedupe, not on the untouched 1.0.0 prompts, so the headline compares B+C with 1.0.0. B alone is within noise, so the saving is routing, but the two were not measured apart:
 
 ### Variant C, Sonnet routing
 Plugin sdd-engineering, 3 run(s) per case, generated 2026-12-21T16:22:48.214Z. Passed 12 of 12.
@@ -71,7 +71,7 @@ Plugin sdd-engineering, 3 run(s) per case, generated 2026-12-21T16:22:48.214Z. P
 SDD scenario (spec-creator-positive + planner-positive + workflow-spec-to-plan, one pass per run index): 3 of 3 passes succeeded; total cost $2.6787; **cost per successful scenario $0.8929**; median cost of one scenario pass $0.9144.
 
 
-- Cost per successful scenario: **$1.66 to $0.89, a 46 percent reduction**; per case (medians) spec -42 percent, plan -45 percent; the guard case is unchanged.
+- Cost per successful scenario (the headline metric; the changelog's 45 percent is the median single pass of the plan case): **$1.66 to $0.89, a 46 percent reduction**; per case (medians) spec -42 percent, plan -45 percent; the guard case is unchanged.
 - Latency: median scenario wall-clock **304 s to 207 s** (-32 percent).
 - Quality gate: **12 of 12 passed**, no case regressed, the guard stayed green.
 - Subagents spawned and the number of calls did not change; the saving is the price per token, not fewer steps.

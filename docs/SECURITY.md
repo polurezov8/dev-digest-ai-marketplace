@@ -16,6 +16,12 @@ Every pull request that changes a prompt, script or tools list gets the review c
 
 Consumers: install with `--scope project` so the change to `.claude/settings.json` is visible in review, and keep auto-update off for this marketplace unless you accept unreviewed versions.
 
+## What the tool lists do and do not enforce
+
+- Write boundaries ("owned paths only", "writes only spec.md and plan.md") are instructions in the prompt. The tools list cannot scope paths, so `implementer`, `spec-creator` and `implementation-planner` could write elsewhere if injected text steered them. Review the diff, and run `implementer` in a worktree or a sandbox project.
+- `implementer` has `Bash`; the prompt limits it to the test commands, the tools list does not.
+- "Read-only" for `researcher` means no local writes. It can still fetch URLs, so repository content could leave through a URL if injected text asked for it. The prompt forbids putting repository content into queries or URLs; do not point it at a repository that holds secrets.
+
 ## After an unsafe release
 
 Deleting a catalog entry or a tag does not remove copies that are already installed. Work in this order:

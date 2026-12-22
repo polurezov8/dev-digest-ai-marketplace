@@ -34,7 +34,7 @@ export function Palette({ searcher, onClose }: { searcher: Searcher; onClose: ()
 
   return (
     <div className="overlay" onMouseDown={onClose}>
-      <div className="palette" role="dialog" aria-modal="true" onMouseDown={(e) => e.stopPropagation()} onKeyDown={onKeyDown}>
+      <div className="palette" role="dialog" aria-modal="true" aria-label={en.palette.placeholder} onMouseDown={(e) => e.stopPropagation()} onKeyDown={onKeyDown}>
         <input
           ref={input}
           value={query}

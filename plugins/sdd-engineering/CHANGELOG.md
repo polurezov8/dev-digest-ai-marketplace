@@ -9,8 +9,8 @@ All notable changes to this plugin are documented here. The format follows [Keep
 - Two evals: `requirement-coverage-complete` and `requirement-coverage-gap` (six cases in all).
 
 ### Changed
-- Redundant instructions inside the four agent prompts merged: about 8 percent fewer prompt bytes, no behaviour change.
-- `spec-creator` and `implementation-planner` run on `sonnet` instead of `opus` (frontmatter `model`). On the same eval set and the same session model, the spec case cost 42 percent less, the plan case 45 percent less and the three-case SDD scenario 45 percent less, with every check still passing (see `docs/COST-BASELINE.md`). Teams that want the stronger model for hard specs can set `model: opus` back in their own copy.
+- Redundant instructions inside the four agent prompts merged: about 8 percent fewer prompt bytes before the new coverage rule (about 6 percent net), and no eval check regressed.
+- `spec-creator` and `implementation-planner` run on `sonnet` instead of `opus` (frontmatter `model`). On the same eval set and the same session model, the spec case cost 42 percent less, the plan case 45 percent less and the cost of a successful three-case SDD scenario 46 percent less, with every check still passing (see `docs/COST-BASELINE.md`). Teams that want the stronger model for hard specs can set `model: opus` back in their own copy.
 
 ### Fixed
 - None.

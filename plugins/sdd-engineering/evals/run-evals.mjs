@@ -122,6 +122,13 @@ function snapshot(root) {
   return map;
 }
 
+// Exact bytes of every file, so installed-mode cleanup can put back what the project held before the run.
+function contents(root) {
+  const map = new Map();
+  for (const rel of walk(root)) map.set(rel, readFileSync(join(root, rel)));
+  return map;
+}
+
 function matching(files, pattern) {
   const re = patternToRegExp(pattern);
   return files.filter((f) => re.test(f));
@@ -196,9 +203,9 @@ function installedVersions(dir, opts) {
   } catch { return []; }
 }
 
-function cleanInstalled(dir, before, setupRels = []) {
-  // Remove what the run created; restore tracked files it modified. Never `git clean`:
-  // the project may hold untracked files of its own (for example .claude/).
+function cleanInstalled(dir, before, saved, setupRels = []) {
+  // Remove what the run created; write back the exact pre-run bytes of files it modified (uncommitted
+  // edits included). Never `git clean`: the project may hold untracked files of its own (for example .claude/).
   for (const rel of setupRels) {
     rmSync(join(dir, rel), { force: true });
     let up = dirname(join(dir, rel));
@@ -211,7 +218,7 @@ function cleanInstalled(dir, before, setupRels = []) {
       let up = dirname(join(dir, rel));
       while (up !== dir) { try { rmdirSync(up); } catch { break; } up = dirname(up); }
     } else if (before.get(rel) !== after.get(rel)) {
-      spawnSync('git', ['checkout', '--', rel], { cwd: dir });
+      writeFileSync(join(dir, rel), saved.get(rel));
     }
   }
 }
@@ -226,6 +233,7 @@ function runOnce(testCase, opts) {
     writeFileSync(join(dir, rel), body);
   }
   const before = snapshot(dir);
+  const saved = installed ? contents(dir) : null;
 
   const args = ['-p', '--output-format', 'json', '--no-session-persistence',
     '--permission-mode', 'acceptEdits', '--max-budget-usd', String(opts.maxBudget),
@@ -275,7 +283,7 @@ function runOnce(testCase, opts) {
     wall_ms: wall,
     checks,
   };
-  if (installed) { record.installed_plugins = installedVersions(dir, opts); cleanInstalled(dir, before, Object.keys(testCase.setup_files || {})); }
+  if (installed) { record.installed_plugins = installedVersions(dir, opts); cleanInstalled(dir, before, saved, Object.keys(testCase.setup_files || {})); }
   else if (opts.keep) record.project_dir = dir;
   else rmSync(dir, { recursive: true, force: true });
   return record;

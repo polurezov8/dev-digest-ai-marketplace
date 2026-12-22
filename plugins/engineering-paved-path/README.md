@@ -41,7 +41,7 @@ All components are skills. Access mode: skills are instructions, they grant no t
 ## Install (project scope)
 
 ```
-claude plugin marketplace add polurezov8/dev-digest-ai-marketplace
+claude plugin marketplace add https://github.com/polurezov8/dev-digest-ai-marketplace.git --scope project
 claude plugin install engineering-paved-path@dev-digest-ai-marketplace --scope project
 ```
 
