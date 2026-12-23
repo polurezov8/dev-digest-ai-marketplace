@@ -85,7 +85,7 @@ Dark first, light option stored in localStorage (`catalog-theme`), set before fi
 
 ## Build and deploy
 
-`npm run build` in `site/` runs the index script, the TypeScript check and `vite build`. The base path comes from `SITE_BASE` (default `/dev-digest-ai-marketplace/`). `.github/workflows/pages.yml` builds on pull requests and builds then deploys on pushes to `main`; actions are pinned by commit SHA and only the deploy job has `pages: write` and `id-token: write`.
+`npm run build` in `site/` runs the index script, the TypeScript check and `vite build`. The base path comes from `SITE_BASE` (default `/dev-digest-ai-marketplace/`). `.github/workflows/site-build.yml` tests and builds the site on every pull request, as its own check. `.github/workflows/pages.yml` runs on pushes to `main` only: it calls the same build workflow with the Pages artifact switched on, then deploys. Actions are pinned by commit SHA and only the deploy job has `pages: write` and `id-token: write`.
 
 ## Tests
 

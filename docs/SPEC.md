@@ -21,7 +21,8 @@ Everything in the repository is English: docs, READMEs, comments, site strings (
 ```
 .claude-plugin/marketplace.json
 .github/workflows/validate.yml      # plugin + marketplace validation, leak gate, evals schema check
-.github/workflows/pages.yml         # site build + deploy to GitHub Pages (separate job from validation)
+.github/workflows/site-build.yml     # site tests + build, on every pull request; reused by pages.yml
+.github/workflows/pages.yml          # deploy to GitHub Pages on push to main (calls site-build.yml, then deploys)
 .github/pull_request_template.md
 plugins/<name>/{.claude-plugin/plugin.json, skills/, agents/, evals/, README.md, CHANGELOG.md, COMPATIBILITY.md}
 docs/{PLUGIN-GUIDELINES,SITE-SPEC,SECURITY,RELEASES,COST-BASELINE,SPEC}.md

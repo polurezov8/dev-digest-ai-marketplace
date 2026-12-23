@@ -1,0 +1,48 @@
+name: site-build
+
+# Tests and builds the catalog site. Runs on every pull request, so a broken site
+# shows up as its own check before merge. pages.yml calls it too, with the Pages
+# artifact switched on, so there is one build definition and the deploy never
+# publishes something this check did not build.
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      upload-artifact:
+        description: Upload site/dist as the GitHub Pages artifact
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install
+        working-directory: site
+        run: npm ci
+      - name: Test
+        working-directory: site
+        run: npm test
+      - name: Build (index, typecheck, bundle)
+        working-directory: site
+        run: npm run build
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: inputs.upload-artifact
+        with:
+          path: site/dist
