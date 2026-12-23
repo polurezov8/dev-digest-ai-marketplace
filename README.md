@@ -87,4 +87,4 @@ Claude Code has no rollback command; [docs/RELEASES.md](docs/RELEASES.md) descri
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Every pull request is validated by CI (`.github/workflows/validate.yml`) and reviewed by the owners in `CODEOWNERS`.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Every pull request is validated by CI (`.github/workflows/validate.yml` for plugins and `.github/workflows/site-build.yml` for the site) and reviewed by the owners in `CODEOWNERS`.
